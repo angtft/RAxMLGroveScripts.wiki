@@ -26,7 +26,7 @@ optional arguments:
                                   to find trees in the db. 
                                   CAUTION: We do not sanitize, don't break your own database...
   --list                          lists all found trees, without asking for download. (find)
-  --num-sequences NUM_SEQUENCES   amount of MSA to be generated. To generate a MSA we randomly draw a tree from the db 
+  --num-msas NUM                  number of MSAs to be generated. To generate a MSA we randomly draw a tree from the db 
                                   (can be used with -q) and run a sequence generator with that tree. (generate)
   --seq-len SEQ_LEN               default generated sequence length if it is not specified in the tree log data. (generate)
   --filter-outliers               filters trees with uncommon characteristics (using Tukey's fences). (find, generate)
@@ -58,11 +58,11 @@ No output directory specified. Using default './out'.
 ```
 
 
-2. To generate 10 sequences (using [Dawg](https://github.com/reedacartwright/dawg)) with incomplete data for data sets which have a missing data rate above 80%, the following command can be used:
+2. To generate 10 MSAs (using [Dawg](https://github.com/reedacartwright/dawg)) with incomplete data for data sets which have a missing data rate above 80%, the following command can be used:
 ```
-./org_script.py generate -q "MISSING_DATA_RATE != 'None' and MISSING_DATA_RATE > 0.8" --num-sequences 10 --insert-matrix-gaps
+./org_script.py generate -q "MISSING_DATA_RATE != 'None' and MISSING_DATA_RATE > 0.8" --num-msas 10 --insert-matrix-gaps
 ```
-The script will then search for data sets satisfying these conditions, randomly select 10 of them and generate sequences using Dawg (default) for every
+The script will then search for data sets satisfying these conditions, randomly select 10 of them and generate MSAs using Dawg (default) for every
 data set. There is a chance that the same data set will be selected multiple times. This will however, with near certainty, lead to different generated 
 sequences since the sequence generators Dawg and [Seq-Gen](https://github.com/rambaut/Seq-Gen) will use different seeds for their random number generator on every execution. To set a specific 
 seed use the argument "--seed s".
@@ -89,7 +89,7 @@ Run 3. Selected tree:
 ```
 and generate 10 folders in the ./out directory, each of which should contain a `assembled_sequences.fasta`. This file contains the concatenated per-partition-MSAs. For the description of the other files found in the folder, see below.
 
-3. To generate 10 sequences using data sets which are not considered outliers (i.e., number of taxa, tree diameter, branch length variance, number of patterns, percentage of
+3. To generate 10 MSAs using data sets which are not considered outliers (i.e., number of taxa, tree diameter, branch length variance, number of patterns, percentage of
 gaps, model rates and base frequencies are not outliers):
 ```
 ./org_script.py generate --num-sequences 10 --filter-outliers
