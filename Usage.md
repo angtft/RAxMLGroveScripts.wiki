@@ -92,7 +92,7 @@ and generate 10 folders in the ./out directory, each of which should contain a `
 3. To generate 10 MSAs using data sets which are not considered outliers (i.e., number of taxa, tree diameter, branch length variance, number of patterns, percentage of
 gaps, model rates and base frequencies are not outliers):
 ```
-./org_script.py generate --num-sequences 10 --filter-outliers
+./org_script.py generate --num-msas 10 --filter-outliers
 ```
 
 4. To print statistical information about the columns contained in RAxMLGrove:
