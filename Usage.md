@@ -229,7 +229,7 @@ The following files could be generated when using `find` or `generate` operation
 | `log_0.txt`                 | the "relevant" parts of the RAxML output log                 |
 | `model_0.txt`               | contains the inferred model parameters (file available if tree was inferred using RAxML-NG) |
 | `tree_dict.json`            | a list of json dicts containing parsed log information (one dict per partition) |
-| `iqr.pr_ab_matrix`          | for partitioned data sets this file contains a presence/absence matrix (where entries of the matrix denote whether for a sequence i and a partition p data is missing or not) |
+| `iqt.pr_ab_matrix`          | for partitioned data sets this file contains a presence/absence matrix (where entries of the matrix denote whether for a sequence i and a partition p data is missing or not) |
 | `template_modified.dawg`    | a Dawg configuration file which is used to generate sequences |
 | `seq_[n].part[p].Fasta`     | MSA generated for partition p |
 | `assembled_sequences.fasta` | concatenated partition MSAs |
